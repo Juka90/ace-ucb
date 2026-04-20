@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:sch="http://zaba.hr/contra/rule/engine/ws" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://zaba.hr/contra/rule/engine/ws" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://zaba.hr/contra/rule/engine/ws">
+  <wsdl:documentation>
+    <wsdl:appinfo source="WMQI_APPINFO">
+      <MRWSDLAppInfo imported="true">
+        <generatedXSD location="RuleEngine_InlineSchema1.xsd"/>
+        <binding hasEncoding="false" imported="true" name="RuleEnginePortSoap11" originalBindingStyle="document"/>
+      </MRWSDLAppInfo>
+    </wsdl:appinfo>
+  </wsdl:documentation>
+    
+  <wsdl:types>
+        
+          
+    <xsd:schema xmlns:ibmSchExtn="http://www.ibm.com/schema/extensions" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://zaba.hr/contra/rule/engine/ws" version="1.0">
+      
+      <xsd:include schemaLocation="RuleEngine_InlineSchema1.xsd"/>
+    </xsd:schema>
+        
+  </wsdl:types>
+    
+  <wsdl:message name="ruleEngineResponse">
+        
+    <wsdl:part element="sch:ruleEngineResponse" name="ruleEngineResponse">
+    </wsdl:part>
+      
+  </wsdl:message>
+    
+  <wsdl:message name="ruleEngineParamsRequest">
+        
+    <wsdl:part element="sch:ruleEngineParamsRequest" name="ruleEngineParamsRequest">
+    </wsdl:part>
+      
+  </wsdl:message>
+    
+  <wsdl:message name="ruleEngineParamsResponse">
+        
+    <wsdl:part element="sch:ruleEngineParamsResponse" name="ruleEngineParamsResponse">
+    </wsdl:part>
+      
+  </wsdl:message>
+    
+  <wsdl:message name="revokeTransactionResponse">
+        
+    <wsdl:part element="sch:revokeTransactionResponse" name="revokeTransactionResponse">
+    </wsdl:part>
+      
+  </wsdl:message>
+    
+  <wsdl:message name="ruleEngineRequest">
+        
+    <wsdl:part element="sch:ruleEngineRequest" name="ruleEngineRequest">
+    </wsdl:part>
+      
+  </wsdl:message>
+    
+  <wsdl:message name="revokeTransactionByUIDRequest">
+        
+    <wsdl:part element="sch:revokeTransactionByUIDRequest" name="revokeTransactionByUIDRequest">
+    </wsdl:part>
+      
+  </wsdl:message>
+    
+  <wsdl:message name="revokeTransactionRequest">
+        
+    <wsdl:part element="sch:revokeTransactionRequest" name="revokeTransactionRequest">
+    </wsdl:part>
+      
+  </wsdl:message>
+    
+  <wsdl:portType name="RuleEnginePort">
+        
+    <wsdl:operation name="ruleEngine">
+            
+      <wsdl:input message="sch:ruleEngineRequest" name="ruleEngineRequest">
+    </wsdl:input>
+            
+      <wsdl:output message="sch:ruleEngineResponse" name="ruleEngineResponse">
+    </wsdl:output>
+          
+    </wsdl:operation>
+        
+    <wsdl:operation name="ruleEngineParams">
+            
+      <wsdl:input message="sch:ruleEngineParamsRequest" name="ruleEngineParamsRequest">
+    </wsdl:input>
+            
+      <wsdl:output message="sch:ruleEngineParamsResponse" name="ruleEngineParamsResponse">
+    </wsdl:output>
+          
+    </wsdl:operation>
+        
+    <wsdl:operation name="revokeTransaction">
+            
+      <wsdl:input message="sch:revokeTransactionRequest" name="revokeTransactionRequest">
+    </wsdl:input>
+            
+      <wsdl:output message="sch:revokeTransactionResponse" name="revokeTransactionResponse">
+    </wsdl:output>
+          
+    </wsdl:operation>
+        
+    <wsdl:operation name="revokeTransactionByUID">
+            
+      <wsdl:input message="sch:revokeTransactionByUIDRequest" name="revokeTransactionByUIDRequest">
+    </wsdl:input>
+          
+    </wsdl:operation>
+      
+  </wsdl:portType>
+    
+  <wsdl:binding name="RuleEnginePortSoap11" type="sch:RuleEnginePort">
+        
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        
+    <wsdl:operation name="ruleEngine">
+            
+      <soap:operation soapAction=""/>
+            
+      <wsdl:input name="ruleEngineRequest">
+                
+        <soap:body use="literal"/>
+              
+      </wsdl:input>
+            
+      <wsdl:output name="ruleEngineResponse">
+                
+        <soap:body use="literal"/>
+              
+      </wsdl:output>
+          
+    </wsdl:operation>
+        
+    <wsdl:operation name="ruleEngineParams">
+            
+      <soap:operation soapAction=""/>
+            
+      <wsdl:input name="ruleEngineParamsRequest">
+                
+        <soap:body use="literal"/>
+              
+      </wsdl:input>
+            
+      <wsdl:output name="ruleEngineParamsResponse">
+                
+        <soap:body use="literal"/>
+              
+      </wsdl:output>
+          
+    </wsdl:operation>
+        
+    <wsdl:operation name="revokeTransaction">
+            
+      <soap:operation soapAction=""/>
+            
+      <wsdl:input name="revokeTransactionRequest">
+                
+        <soap:body use="literal"/>
+              
+      </wsdl:input>
+            
+      <wsdl:output name="revokeTransactionResponse">
+                
+        <soap:body use="literal"/>
+              
+      </wsdl:output>
+          
+    </wsdl:operation>
+        
+    <wsdl:operation name="revokeTransactionByUID">
+            
+      <soap:operation soapAction=""/>
+            
+      <wsdl:input name="revokeTransactionByUIDRequest">
+                
+        <soap:body use="literal"/>
+              
+      </wsdl:input>
+          
+    </wsdl:operation>
+      
+  </wsdl:binding>
+    
+  <wsdl:service name="RuleEnginePortService">
+        
+    <wsdl:port binding="sch:RuleEnginePortSoap11" name="RuleEnginePortSoap11">
+            
+      <soap:address location="http://wastest4.zbo:19303/contra-rule-engine/ws"/>
+          
+    </wsdl:port>
+      
+  </wsdl:service>
+  
+</wsdl:definitions>

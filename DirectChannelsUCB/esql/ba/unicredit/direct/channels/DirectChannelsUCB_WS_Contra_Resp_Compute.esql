@@ -1,0 +1,68 @@
+BROKER SCHEMA esql.ba.unicredit.direct.channels
+
+
+CREATE COMPUTE MODULE DirectChannelsUCB_WS_Contra_Resp_Compute
+CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN	
+	--	CALL CreateResponseMessage();
+		CALL GenAceEvent();
+		RETURN TRUE;
+	END;
+	
+	CREATE PROCEDURE CreateResponseMessage() BEGIN	
+		DECLARE tns NAMESPACE 'http://zaba.hr/contra/lists/ws';
+		DECLARE soapenv NAMESPACE 'http://schemas.xmlsoap.org/soap/envelope/';	
+		
+		SET OutputRoot.SOAP.Context.Namespace.(SOAP.NamespaceDecl)xmlns:soapenv = soapenv;
+		SET OutputRoot.SOAP.Context.Namespace.(SOAP.NamespaceDecl)xmlns:tns = tns;
+		
+		IF InputRoot.HTTPResponseHeader."X-Original-HTTP-Status-Code" = 200 THEN
+			SET OutputRoot.SOAP.Body.tns:addToListResponse.result = 'OK';
+		ELSE
+			SET OutputRoot.SOAP.Body.tns:addToListResponse.result = 'NOT OK';	
+		END IF;		
+	END;
+	
+	
+	CREATE PROCEDURE GenAceEvent() BEGIN
+		DECLARE EVENT CHARACTER 'Contra RuleEngine response: ';
+		
+		DECLARE tns NAMESPACE 'http://zaba.hr/contra/rule/engine/ws';
+		DECLARE soapenv NAMESPACE 'http://schemas.xmlsoap.org/soap/envelope/';
+
+		DECLARE result CHARACTER CAST(InputRoot.SOAP.Body.tns:ruleEngineResponse.statusRefCode AS CHARACTER);
+		DECLARE ruleGroupRef CHARACTER CAST(InputRoot.SOAP.Body.tns:ruleEngineResponse.ruleGroupRef AS CHARACTER);
+		DECLARE statusCode CHARACTER CAST(InputRoot.HTTPResponseHeader."X-Original-HTTP-Status-Code" AS CHARACTER);
+				
+		-- Determine whether the F1 array contains an element with the value 'F12'.
+		-- Again note that the [ ] are required
+		DECLARE errorMessageExists BOOLEAN 
+		EXISTS(SELECT F.* FROM InputRoot.SOAP.Body.tns:ruleEngineResponse.validationErrors[] AS F where F = 'errorMessage');
+		
+		
+		IF statusCode IS NOT NULL THEN
+			SET EVENT = EVENT || 'StatusCode:' || statusCode || ' ';
+			IF result IS NOT NULL THEN
+				SET EVENT = EVENT || 'Result:' || result || ' ';
+				IF errorMessageExists THEN
+					DECLARE errorMessage CHARACTER CAST(InputRoot.SOAP.Body.tns:ruleEngineResponse.validationErrors[1].errorMessage AS CHARACTER); 
+					DECLARE field CHARACTER CAST(InputRoot.SOAP.Body.tns:ruleEngineResponse.validationErrors[1].field AS CHARACTER); 
+					
+					SET EVENT = EVENT || 'ValidationErrors:' || errorMessage || ',' || 'Field:' || field || ';';
+				ELSE 
+					DECLARE transactionID CHARACTER CAST(InputRoot.SOAP.Body.tns:ruleEngineResponse.transactionID AS CHARACTER);
+					
+					SET EVENT = EVENT || 'TransactionID:' || transactionID || ' ';
+				END IF;
+			ELSE
+   				SET EVENT = EVENT || 'Result:  Error or Failure';
+			END IF;
+		ELSE
+		   	SET EVENT = EVENT || 'No response from Contra service';
+		END IF;
+		  
+        LOG EVENT SEVERITY 1 CATALOG 'BIPmsgs' MESSAGE 2951 VALUES(EVENT,'','','');
+   	END;
+	
+	
+END MODULE;

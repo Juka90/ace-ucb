@@ -1,0 +1,13 @@
+
+
+CREATE COMPUTE MODULE getHealth_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+	    CALL CreateResponseMessage();
+		RETURN TRUE;
+	END;
+
+	CREATE PROCEDURE CreateResponseMessage() BEGIN
+		SET OutputRoot.JSON.Data.status='OK';
+	END;
+END MODULE;

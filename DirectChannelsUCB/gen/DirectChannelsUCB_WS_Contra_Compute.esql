@@ -1,0 +1,26 @@
+BROKER SCHEMA gen
+
+CREATE FUNCTION GetContraRuleEngine()
+ RETURNS CHARACTER 
+ LANGUAGE JAVA
+ EXTERNAL NAME "gen.OcpResources.GetContraRuleEngine";  
+
+
+CREATE COMPUTE MODULE DirectChannelsUCB_WS_Contra_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		CALL CopyEntireMessage();
+		RETURN TRUE;
+	END;
+
+	CREATE PROCEDURE CopyEntireMessage() BEGIN
+		SET OutputRoot.SOAP = InputRoot.SOAP;
+			
+		DECLARE tns NAMESPACE 'http://zaba.hr/contra/lists/ws';
+		DECLARE soapenv NAMESPACE 'http://schemas.xmlsoap.org/soap/envelope/';	
+
+		SET InputLocalEnvironment.Destination.SOAP.Request.Transport.HTTP.WebServiceURL = GetContraRuleEngine();
+		
+	END;
+
+END MODULE;

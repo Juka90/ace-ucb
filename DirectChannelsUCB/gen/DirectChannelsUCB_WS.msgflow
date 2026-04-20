@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ComIbmCompute.msgnode="ComIbmCompute.msgnode" xmlns:ComIbmJavaCompute.msgnode="ComIbmJavaCompute.msgnode" xmlns:ComIbmRESTRequest.msgnode="ComIbmRESTRequest.msgnode" xmlns:ComIbmSOAPInput.msgnode="ComIbmSOAPInput.msgnode" xmlns:ComIbmSOAPReply.msgnode="ComIbmSOAPReply.msgnode" xmlns:ComIbmSOAPRequest.msgnode="ComIbmSOAPRequest.msgnode" xmlns:ComIbmTrace.msgnode="ComIbmTrace.msgnode" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:eflow="http://www.ibm.com/wbi/2005/eflow" xmlns:utility="http://www.ibm.com/wbi/2005/eflow_utility" nsURI="gen/DirectChannelsUCB_WS.msgflow" nsPrefix="gen_DirectChannelsUCB_WS.msgflow">
+  <eClassifiers xmi:type="eflow:FCMComposite" name="FCMComposite_1" nodeLayoutStyle="RECTANGLE">
+    <eSuperTypes href="http://www.ibm.com/wbi/2005/eflow#//FCMBlock"/>
+    <translation xmi:type="utility:TranslatableString" key="DirectChannelsUCB_WS" bundleName="gen/DirectChannelsUCB_WS" pluginId="DirectChannelsUCB"/>
+    <colorGraphic16 xmi:type="utility:GIFFileGraphic" resourceName="platform:/plugin/DirectChannelsUCB/icons/full/obj16/DirectChannelsUCB_WS.gif"/>
+    <colorGraphic32 xmi:type="utility:GIFFileGraphic" resourceName="platform:/plugin/DirectChannelsUCB/icons/full/obj30/DirectChannelsUCB_WS.gif"/>
+    <composition>
+      <nodes xmi:type="ComIbmJavaCompute.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_1" location="378,115" javaClass="ba.unicredit.direct.channels.DirectChannelsUCB_WS_JavaCompute">
+        <translation xmi:type="utility:ConstantString" string="DirectChannelsUCB_WS_JavaCompute"/>
+      </nodes>
+      <nodes xmi:type="ComIbmRESTRequest.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_2" location="583,67" definitionFile="initial-config/spconnection/safer-payments-swagger.json" definitionType="swagger_20" operationName="postSaferPayments" timeoutForServer="5" protocol="TLSv1.3" hostnameChecking="false" acceptCompressedResponses="true">
+        <translation xmi:type="utility:ConstantString" string="postSaferPayments"/>
+        <parameters name="X-SP-Protocol-Version" expression="&quot;1&quot;"/>
+        <parameters name="X-SP-Message-Type-Id" expression="&quot;1&quot;"/>
+        <parameters name="X-SP-Request-Type" expression="&quot;ModelRequest&quot;"/>
+      </nodes>
+      <nodes xmi:type="ComIbmSOAPInput.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_3" location="6,114" wsdlFileName="RuleEngine.wsdl" selectedPortType="RuleEnginePort" selectedBinding="RuleEnginePortSoap11" selectedPort="RuleEnginePortSoap11" targetNamespace="http://zaba.hr/contra/rule/engine/ws" useHTTPTransport="true" urlSelector="/ws/eba/payments" maxClientWaitTime="5" parserXmlnscBuildTreeUsingXMLSchema="false" validateMaster="none">
+        <translation xmi:type="utility:ConstantString" string="eBaPlusIn"/>
+        <shortDescription xmi:type="utility:ConstantString" string="eBA Plus "/>
+      </nodes>
+      <nodes xmi:type="ComIbmSOAPReply.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_4" location="1199,135">
+        <translation xmi:type="utility:ConstantString" string="eBaPlusOut"/>
+      </nodes>
+      <nodes xmi:type="ComIbmTrace.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_5" location="197,172" pattern="eBa Plus Input: ${Root}">
+        <translation xmi:type="utility:ConstantString" string="Input request"/>
+      </nodes>
+      <nodes xmi:type="ComIbmCompute.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_6" location="779,130" computeExpression="esql://routine/esql.ba.unicredit.direct.channels#DirectChannelsUCB_WS_SP_ResponseCompute.Main">
+        <translation xmi:type="utility:ConstantString" string="SpRespCompute"/>
+      </nodes>
+      <nodes xmi:type="ComIbmSOAPRequest.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_7" location="608,279" wsdlFileName="RuleEngine.wsdl" selectedPortType="RuleEnginePort" selectedBinding="RuleEnginePortSoap11" selectedOperation="ruleEngine" selectedPort="RuleEnginePortSoap11" targetNamespace="http://zaba.hr/contra/rule/engine/ws" useHTTPTransport="true" webServiceURL="http://wastest4:19303/contra-rule-engine/ws/RuleEngine.wsdl" requestTimeout="5" sslProtocol="TLS" parserXmlnscBuildTreeUsingXMLSchema="false"
+          validateMaster="none">
+        <translation xmi:type="utility:ConstantString" string="ContraSOAPRequest"/>
+      </nodes>
+      <nodes xmi:type="ComIbmTrace.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_8" location="880,320" pattern="Contra Output: ${Root}">
+        <translation xmi:type="utility:ConstantString" string="Contra response"/>
+      </nodes>
+      <nodes xmi:type="ComIbmCompute.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_9" location="379,220" computeExpression="esql://routine/esql.ba.unicredit.direct.channels#DirectChannelsUCB_WS_Contra_Compute.Main">
+        <translation xmi:type="utility:ConstantString" string="ContraCompute"/>
+      </nodes>
+      <nodes xmi:type="ComIbmCompute.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_10" location="1093,291" computeExpression="esql://routine/esql.ba.unicredit.direct.channels#DirectChannelsUCB_WS_Contra_Resp_Compute.Main">
+        <translation xmi:type="utility:ConstantString" string="ContraRespCompute"/>
+      </nodes>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_1" targetNode="FCMComposite_1_2" sourceNode="FCMComposite_1_1" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_3" targetNode="FCMComposite_1_5" sourceNode="FCMComposite_1_3" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_4" targetNode="FCMComposite_1_1" sourceNode="FCMComposite_1_5" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_5" targetNode="FCMComposite_1_6" sourceNode="FCMComposite_1_2" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_2" targetNode="FCMComposite_1_4" sourceNode="FCMComposite_1_6" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_7" targetNode="FCMComposite_1_8" sourceNode="FCMComposite_1_7" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_6" targetNode="FCMComposite_1_7" sourceNode="FCMComposite_1_9" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_8" targetNode="FCMComposite_1_9" sourceNode="FCMComposite_1_5" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_9" targetNode="FCMComposite_1_8" sourceNode="FCMComposite_1_7" sourceTerminalName="OutTerminal.fault" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_10" targetNode="FCMComposite_1_8" sourceNode="FCMComposite_1_7" sourceTerminalName="OutTerminal.failure" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_11" targetNode="FCMComposite_1_10" sourceNode="FCMComposite_1_8" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+    </composition>
+    <propertyOrganizer/>
+    <stickyBoard/>
+  </eClassifiers>
+</ecore:EPackage>

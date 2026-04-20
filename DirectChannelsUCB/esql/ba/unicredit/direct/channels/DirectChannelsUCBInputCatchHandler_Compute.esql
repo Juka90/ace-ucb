@@ -1,0 +1,40 @@
+BROKER SCHEMA esql.ba.unicredit.direct.channels
+
+CREATE COMPUTE MODULE DirectChannelsUCBInputCatchHandler_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+	    CALL CreateResponseMessage();
+	    CALL GenEvent();
+		RETURN TRUE;
+	END;
+
+	CREATE PROCEDURE CreateResponseMessage() BEGIN
+
+	  	SET OutputLocalEnvironment = InputLocalEnvironment;
+	  
+	  	SET OutputRoot.HTTPResponseHeader."X-Original-HTTP-Status-Code" = 400;
+		
+		SET OutputRoot.JSON.Data.sucess= false;		
+		SET OutputRoot.JSON.Data.result.status = 400;
+		CREATE FIELD OutputRoot.JSON.Data.commonData;
+		CREATE FIELD OutputRoot.JSON.Data.commonData.clientMessages IDENTITY(JSON.Array)clientMessages;
+		CREATE FIELD OutputRoot.JSON.Data.errorMessageCodeList IDENTITY(JSON.Array)errorMessageCodeList;
+		CREATE FIELD OutputRoot.JSON.Data.errorMessageTextList IDENTITY(JSON.Array)errorMessageTextList;
+	END;
+	
+	CREATE PROCEDURE GenEvent() BEGIN
+	  DECLARE start REFERENCE TO InputExceptionList.*[1];
+   	  DECLARE T CHARACTER 'HTTP 500 Internal Server Error: ';
+	  DECLARE I INTEGER 1;
+		WHILE start.Number IS NOT NULL DO 
+   			SET T = T || CAST(start.Catalog AS CHARACTER) || ' ';
+   			SET T = T || CAST(start.Number AS CHARACTER) || ' ';
+   			SET T = T || CAST(start.Text AS CHARACTER);
+   			SET T = T || '; ';
+   			SET I = I + 1;
+   			MOVE start LASTCHILD;
+   		END WHILE; 	
+       	  SET OutputRoot.JSON.Data.result.statusDescription = T ;
+          LOG EVENT SEVERITY 3 CATALOG 'BIPmsgs' MESSAGE 2951 VALUES(T,'','','');
+   	END;
+END MODULE;

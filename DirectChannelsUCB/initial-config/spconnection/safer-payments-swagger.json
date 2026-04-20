@@ -1,0 +1,61 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "IBM Safer Payments",
+    "version": "1.0.0",
+    "description": "ZABA Safer Payments REST API"
+  },
+  "host": "jvldspucb01.zaba.hr:37911",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/": {
+      "post": {
+        "operationId": "postSaferPayments",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-SP-Message-Type-Id",
+            "type": "string",
+            "required": true
+          },
+          {
+             "in": "header",
+             "name": "X-SP-Protocol-Version",
+             "type": "string",
+             "required": true
+          },
+          {
+              "in": "header",
+              "name": "X-SP-Request-Type",
+              "type": "string",
+              "required": true,
+              "default": "ModelRequest"
+           }
+        ],
+        "responses": {
+          "200": {
+            "description": "The operation was successful.",
+            "schema": {
+              "$ref": "#/definitions/Status"
+            }
+          }
+        },
+        "produces": [
+          "application/json"
+        ],
+        "description": "SP endpoint",
+        "tags": [
+          "Connectivity check"
+        ]
+      }
+    }
+  },
+  "basePath": "/",
+  "definitions": {
+    "Status": {
+      "type": "string"
+    }
+  }
+}

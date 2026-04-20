@@ -1,0 +1,22 @@
+userTrace: normal
+userTraceSize: 8000000
+traceNodeLevel: true
+RestAdminListener:
+    basicAuth: false
+additionalSharedClassesDirectories: '/home/aceuser/shared-classes'
+Log: 
+  consoleLog: true
+  eventLogFileCount: 10
+  eventLogFileSize: 4
+  outputFormat: ibmjson       
+ResourceManagers: 
+  HTTPConnector: 
+    ListenerPort: 8080
+  HTTPSConnector:
+    TruststoreFile: '/home/aceuser/tls/cacerts'
+    TruststorePassword: 'truststore:password'
+  JVM:
+    #jvmDebugPort: 7610
+    #jvmSystemProperty: '-Djavax.net.debug=true'
+    truststoreFile: '/home/aceuser/tls/cacerts'
+    truststorePass: 'truststore:password'

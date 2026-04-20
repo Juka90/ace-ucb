@@ -1,0 +1,51 @@
+
+
+CREATE COMPUTE MODULE DirectChannelsUCB_WS_SP_ResponseCompute
+CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN	
+		CALL CreateResponseMessage();
+		CALL GenAceEvent();
+		RETURN TRUE;
+	END;
+	
+	CREATE PROCEDURE CreateResponseMessage() BEGIN	
+		DECLARE tns NAMESPACE 'http://zaba.hr/contra/rule/engine/ws';
+		DECLARE soapenv NAMESPACE 'http://schemas.xmlsoap.org/soap/envelope/';	
+		
+		SET OutputRoot.SOAP.Context.Namespace.(SOAP.NamespaceDecl)xmlns:soapenv = soapenv;
+		SET OutputRoot.SOAP.Context.Namespace.(SOAP.NamespaceDecl)xmlns:tns = tns;
+		
+		DECLARE jsonData REFERENCE TO InputRoot.JSON.Data;
+		DECLARE TRANSACTION_APPROVED CHARACTER 'TransactionApproved';
+		DECLARE TRANSACTION_NOT_APPROVED CHARACTER 'TransactionNotApproved';
+		
+		
+		SET OutputRoot.SOAP.Body.tns:ruleEngineResponse.ruleGroupRef = 'eba-plus-PR_ucb';
+		
+		IF InputLocalEnvironment.WrittenDestination.REST.StatusCode = 200 THEN
+			IF jsonData.SP_Intercept = 0 THEN
+				SET OutputRoot.SOAP.Body.tns:ruleEngineResponse.statusRefCode = TRANSACTION_APPROVED;
+			ELSE 
+				SET OutputRoot.SOAP.Body.tns:ruleEngineResponse.statusRefCode = TRANSACTION_NOT_APPROVED;
+			END IF;
+		ELSE
+			SET OutputRoot.SOAP.Body.tns:ruleEngineResponse.validationErrors.errorMessage='Error Response message from Safer Payments';
+		END IF;		
+	END;
+	
+	
+	CREATE PROCEDURE GenAceEvent() BEGIN
+		DECLARE EVENT CHARACTER 'Safer Payments E-Ba Plus Payments: ';
+
+		DECLARE inputRefIris REFERENCE TO InputRoot.JSON.Data.IRIS;	
+
+		SET EVENT = EVENT || 'StatusCode:' || CAST(InputLocalEnvironment.WrittenDestination.REST.StatusCode AS CHARACTER) || ' ';	
+		
+		SET EVENT = EVENT || 'MessageTypeId:' || CAST(inputRefIris.MessageTypeId AS CHARACTER) || ' ';
+   		SET EVENT = EVENT || 'SystemTime:' || CAST(inputRefIris.SystemTime AS CHARACTER) || ' ';
+   		SET EVENT = EVENT || 'UniqueRecordId:' || CAST(inputRefIris.UniqueRecordId AS CHARACTER) || ' ';
+   		SET EVENT = EVENT || 'Latency:' || CAST(inputRefIris.Latency AS CHARACTER) || ' ';
+   		
+        LOG EVENT SEVERITY 1 CATALOG 'BIPmsgs' MESSAGE 2951 VALUES(EVENT,'','','');
+	END;
+END MODULE;

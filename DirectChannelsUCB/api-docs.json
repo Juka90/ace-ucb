@@ -1,0 +1,627 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "IBM App Connect Enterprise OpenAPI 3.0.3",
+    "description": "This is IBM ACE REST API based on the OpenAPI 3.0 specification.\n\nSome useful links:\n- [The source API definition for the IBM ACE] (http://direct-channels-ace-ucb.development.ocp.zaba.hr/api/v3/api-docs.json)",
+    "version": "1.0.11"
+  },
+  "tags": [
+    {
+      "name": "Liveness"
+    },
+    {
+      "name": "Login Fingerprints"
+    },
+    {
+      "name": "Payments"
+    },
+    {
+      "name": "Tokens"
+    }
+  ],
+  "paths": {
+    "/internal/safer-payments/health": {
+      "summary": "Liveness endpoint",
+      "get": {
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Liveness"
+        ],
+        "operationId": "getHealth"
+      }
+    },
+    "/internal/safer-payments/payments/held/status": {
+      "post": {
+        "requestBody": {
+          "description": "Send Token data",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeldPayments"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postPaymentsHeldStatus",
+        "tags": [
+          "Payments"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FingerprintRequest": {
+        "type": "object",
+        "title": "FingerprintRequest",
+        "properties": {
+          "appID": {
+            "type": "string"
+          },
+          "application": {
+            "type": "string"
+          },
+          "biometry": {
+            "type": "string"
+          },
+          "browserName": {
+            "type": "string"
+          },
+          "browserVersion": {
+            "type": "string"
+          },
+          "carrier": {
+            "type": "string"
+          },
+          "confirmationType": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "device": {
+            "type": "string"
+          },
+          "deviceId": {
+            "type": "string"
+          },
+          "externalIpAddress": {
+            "type": "string"
+          },
+          "geoDistance": {
+            "type": "integer"
+          },
+          "gpsLocation": {
+            "type": "string"
+          },
+          "iccid": {
+            "type": "string"
+          },
+          "imei": {
+            "type": "string"
+          },
+          "imsi": {
+            "type": "string"
+          },
+          "installedApps": {
+            "type": "string"
+          },
+          "internalIpAddress": {
+            "type": "string"
+          },
+          "ipAddress": {
+            "type": "string"
+          },
+          "isCallForwardingEnabled": {
+            "type": "boolean"
+          },
+          "isCharging": {
+            "type": "boolean"
+          },
+          "isDebugMode": {
+            "type": "boolean"
+          },
+          "isFaceDown": {
+            "type": "boolean"
+          },
+          "isGroupPayment": {
+            "type": "boolean"
+          },
+          "isJailbrakeHiderUsed": {
+            "type": "boolean"
+          },
+          "isJailbroken": {
+            "type": "boolean"
+          },
+          "isLoginSuccessful": {
+            "type": "boolean"
+          },
+          "isLogoutType": {
+            "type": "boolean"
+          },
+          "isOperatingSystemUpToDate": {
+            "type": "boolean"
+          },
+          "isTemplateIbanChanged": {
+            "type": "boolean"
+          },
+          "isUnsecuredWifi": {
+            "type": "boolean"
+          },
+          "language": {
+            "type": "string"
+          },
+          "lastLogin": {
+            "type": "string"
+          },
+          "loginAttempt": {
+            "type": "integer"
+          },
+          "loginTime": {
+            "type": "string"
+          },
+          "logoutTime": {
+            "type": "string"
+          },
+          "mac": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "operatingSystem": {
+            "type": "string"
+          },
+          "operatingSystemVersion": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "screenResolution": {
+            "type": "string"
+          },
+          "serial": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "sessionKey": {
+            "type": "string"
+          },
+          "simLocation": {
+            "type": "string"
+          },
+          "templateId": {
+            "type": "string"
+          },
+          "templatePaymentNumber": {
+            "type": "integer"
+          },
+          "templatePreparationType": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "tokenSerial": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string"
+          },
+          "userAgent": {
+            "type": "string"
+          }
+        }
+      },
+      "GenericResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "object"
+              },
+              "statusDescription": {
+                "type": "string"
+              }
+            }
+          },
+          "commonData": {
+            "type": "object",
+            "properties": {
+              "clientMessages": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "errorMessageCodeList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "errorMessageTextList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "Entries": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "TokenRequest": {
+        "type": "object",
+        "properties": {
+          "listGroupRef": {
+            "type": "string"
+          },
+          "insertUser": {
+            "type": "string"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entries"
+            }
+          }
+        }
+      },
+      "PaymentRequest": {
+        "type": "object",
+        "properties": {
+          "payment_is_urgent": {
+            "type": "string"
+          },
+          "payment_date_is_in_future": {
+            "type": "string"
+          },
+          "payment_currency_debit": {
+            "type": "string"
+          },
+          "payment_currency_destination": {
+            "type": "string"
+          },
+          "reference_model_debit": {
+            "type": "string"
+          },
+          "reference_model_approval": {
+            "type": "string"
+          },
+          "recipient_vbdi": {
+            "type": "string"
+          },
+          "recipient_account_number": {
+            "type": "string"
+          },
+          "payment_date_saved": {
+            "type": "string"
+          },
+          "payment_date_execution": {
+            "type": "string"
+          },
+          "payer_oib": {
+            "type": "string"
+          },
+          "payment_direction": {
+            "type": "string"
+          },
+          "payment_zaba_reference": {
+            "type": "string"
+          },
+          "payer_jmbg": {
+            "type": "string"
+          },
+          "payment_amount_destination": {
+            "type": "number"
+          },
+          "payment_amount_debit": {
+            "type": "number"
+          },
+          "payment_amount_local_currency": {
+            "type": "number"
+          },
+          "payment_id_no": {
+            "type": "string"
+          },
+          "payer_iban": {
+            "type": "string"
+          },
+          "reference_number_debit": {
+            "type": "string"
+          },
+          "reference_number_approval": {
+            "type": "string"
+          },
+          "payment_type": {
+            "type": "string"
+          },
+          "work_time": {
+            "type": "string"
+          },
+          "payment_saved_timestamp": {
+            "type": "string"
+          },
+          "payment_execution_timestamp": {
+            "type": "string"
+          },
+          "recipient_iban": {
+            "type": "string"
+          },
+          "payer_owner_name": {
+            "type": "string"
+          },
+          "payer_name_DEBTor": {
+            "type": "string"
+          },
+          "recipient_name_on_payment": {
+            "type": "string"
+          },
+          "recipient_address_on_payment": {
+            "type": "string"
+          },
+          "recipient_place_on_payment": {
+            "type": "string"
+          },
+          "payer_owner_street": {
+            "type": "string"
+          },
+          "payer_owner_city": {
+            "type": "string"
+          },
+          "payment_description": {
+            "type": "string"
+          },
+          "account_balance_current": {
+            "type": "number"
+          },
+          "browser_name": {
+            "type": "string"
+          },
+          "confirmation_type": {
+            "type": "string"
+          },
+          "ip_address": {
+            "type": "string"
+          },
+          "os_name": {
+            "type": "string"
+          },
+          "payer_account_open_date": {
+            "type": "string"
+          },
+          "payer_foreigner": {
+            "type": "string"
+          },
+          "payer_is_iban_owner": {
+            "type": "string"
+          },
+          "payer_name": {
+            "type": "string"
+          },
+          "payer_oib_iban_owner": {
+            "type": "string"
+          },
+          "payer_segment": {
+            "type": "string"
+          },
+          "payer_vpo": {
+            "type": "number"
+          },
+          "payment_is_group_payment": {
+            "type": "string"
+          },
+          "recipient_account_open_date": {
+            "type": "string"
+          },
+          "recipient_corporate_or_individual": {
+            "type": "string"
+          },
+          "recipient_iban_is_payer_owned": {
+            "type": "string"
+          },
+          "recipient_vpo": {
+            "type": "string"
+          },
+          "screen_resolution": {
+            "type": "string"
+          },
+          "template_prepared": {
+            "type": "string"
+          },
+          "token_serial_no": {
+            "type": "string"
+          },
+          "token_type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payment_is_urgent",
+          "payment_date_is_in_future",
+          "payment_currency_debit",
+          "payment_currency_destination",
+          "reference_model_debit",
+          "reference_model_approval",
+          "recipient_vbdi",
+          "recipient_account_number",
+          "payment_date_saved",
+          "payment_date_execution",
+          "payer_oib",
+          "payment_direction",
+          "payment_zaba_reference",
+          "payer_jmbg",
+          "payment_amount_destination",
+          "payment_amount_debit",
+          "payment_amount_local_currency",
+          "payment_id_no",
+          "payer_iban",
+          "reference_number_debit",
+          "reference_number_approval",
+          "payment_type",
+          "work_time",
+          "payment_saved_timestamp",
+          "payment_execution_timestamp",
+          "recipient_iban",
+          "payer_owner_name",
+          "payer_name_DEBTor",
+          "recipient_name_on_payment",
+          "recipient_address_on_payment",
+          "recipient_place_on_payment",
+          "payer_owner_street",
+          "payer_owner_city",
+          "payment_description",
+          "account_balance_current",
+          "browser_name",
+          "confirmation_type",
+          "ip_address",
+          "os_name",
+          "payer_account_open_date",
+          "payer_foreigner",
+          "payer_is_iban_owner",
+          "payer_name",
+          "payer_oib_iban_owner",
+          "payer_segment",
+          "payer_vpo",
+          "payment_is_group_payment",
+          "recipient_account_open_date",
+          "recipient_corporate_or_individual",
+          "recipient_iban_is_payer_owned",
+          "recipient_vpo",
+          "screen_resolution",
+          "template_prepared",
+          "token_serial_no",
+          "token_type"
+        ]
+      },
+      "RevokePaymentRequest": {
+        "type": "object",
+        "properties": {
+          "transactionID": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "HeldPayments": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "paymentReference": {
+            "type": "string"
+          }
+        }
+      },
+      "NMTData": {
+        "type": "object",
+        "properties": {
+          "client_register_number": {
+            "type": "string"
+          },
+          "ID_eventType": {
+            "type": "string"
+          },
+          "eventType": {
+            "type": "string"
+          },
+          "eventTime": {
+            "type": "string"
+          },
+          "channel_type": {
+            "type": "string"
+          },
+          "client_type": {
+            "type": "string"
+          },
+          "eventDictionary": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entries"
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://direct-channels-ace-ucb.development.ocp.zaba.hr/api/ace"
+    },
+    {
+      "url": "https://direct-channels-ace-ucb.test.ocp.zaba.hr/api/ace"
+    },
+    {
+      "url": "https://direct-channels-ace-ucb.pp.ocp.zaba.hr/api/ace"
+    }
+  ]
+}
